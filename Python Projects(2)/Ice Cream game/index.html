@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Ice Cream Builder Game</title>
+<style>
+body{
+  font-family:Arial, sans-serif;
+  background:#f2f6ff;
+  margin:0;
+  padding:20px;
+}
+h1{text-align:center}
+.game{
+  max-width:1100px;
+  margin:auto;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:20px;
+  background:#fff;
+  padding:20px;
+  border-radius:12px;
+}
+.panel h2{margin-top:0}
+button{
+  padding:10px 14px;
+  margin:6px;
+  border-radius:8px;
+  border:1px solid #ccc;
+  cursor:pointer;
+  background:#f0f0f0;
+}
+button:hover{background:#e0e0ff}
+.builder{
+  min-height:420px;
+  border:2px dashed #aaa;
+  border-radius:12px;
+  display:flex;
+  flex-direction:column-reverse;
+  align-items:center;
+  padding-bottom:10px;
+  background:#fafafa;
+}
+.cone{
+  width:0;height:0;
+  border-left:70px solid transparent;
+  border-right:70px solid transparent;
+  border-top:150px solid #d4a373;
+}
+.cup{
+  width:140px;height:100px;
+  background:#ddd;
+  border-radius:0 0 20px 20px;
+}
+.scoop{
+  width:150px;height:75px;
+  border-radius:75px 75px 55px 55px;
+  margin-bottom:-18px;
+  box-shadow:0 4px 6px rgba(0,0,0,0.2);
+}
+.topping{
+  position:absolute;
+  font-size:18px;
+}
+#visualWrap{position:relative}
+.reset{background:#ffdddd}
+</style>
+</head>
+<body>
+<h1>Ice Cream Builder Game</h1>
+<div class="game">
+
+<div class="panel">
+  <h2>1. Serving</h2>
+  <button onclick="setServing('cone')">Cone</button>
+  <button onclick="setServing('cup')">Cup</button>
+
+  <h2>2. Flavours (Max 4 scoops)</h2>
+  <button onclick="addScoop('#fff2cc')">Vanilla</button>
+  <button onclick="addScoop('#8b4513')">Chocolate</button>
+  <button onclick="addScoop('#ffb6c1')">Strawberry</button>
+  <button onclick="addScoop('#98ff98')">Mint</button>
+  <button onclick="addScoop('#ffd966')">Mango</button>
+  <button onclick="addScoop('#d9b3ff')">Blueberry</button>
+
+  <h2>3. Toppings</h2>
+  <button onclick="addTopping('✨')">Sprinkles</button>
+  <button onclick="addTopping('🍫')">Choco Chips</button>
+  <button onclick="addTopping('🍓')">Strawberry Sauce</button>
+  <button onclick="addTopping('🍯')">Caramel</button>
+  <button onclick="addTopping('🍒')">Cherry</button>
+  <button onclick="addTopping('🥜')">Nuts</button>
+
+  <h2>Controls</h2>
+  <button class="reset" onclick="resetAll()">Reset Ice Cream</button>
+</div>
+
+<div>
+  <h2>Ice Cream Preview</h2>
+  <div id="visualWrap" class="builder"></div>
+</div>
+
+</div>
+
+<script>
+const wrap=document.getElementById('visualWrap');
+let scoops=0;
+
+function resetAll(){
+  wrap.innerHTML='';
+  scoops=0;
+}
+
+function setServing(type){
+  resetAll();
+  const base=document.createElement('div');
+  base.className=type;
+  wrap.appendChild(base);
+}
+
+function addScoop(color){
+  if(scoops>=4) return;
+  const scoop=document.createElement('div');
+  scoop.className='scoop';
+  scoop.style.background=color;
+  wrap.appendChild(scoop);
+  scoops++;
+}
+
+function addTopping(icon){
+  const t=document.createElement('div');
+  t.className='topping';
+  t.textContent=icon;
+  t.style.left=Math.random()*90+30+'px';
+  t.style.top=Math.random()*160+10+'px';
+  wrap.appendChild(t);
+}
+</script>
+</body>
+</html>
